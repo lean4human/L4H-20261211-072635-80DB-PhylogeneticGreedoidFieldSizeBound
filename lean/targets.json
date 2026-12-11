@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-072635-80DB-PhylogeneticGreedoidFieldSizeBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T$ be a finite rooted tree with root $r$ and edge set $E(T)$, and let $X$ be any subset of its leaves. For $e\\in E(T)$, let $X(e)$ be the set of leaves in $X$ whose path from $r$ traverses $e$. Take a totally ordered abelian group $\\Gamma$ and, for each edge $e$, a discretely concave function $\\phi_e\\colon\\{0,\\ldots,|X(e)|\\}\\to\\Gamma$. For $S\\subseteq X$, define\n$$\n\\Psi_\\phi(S)=\\sum_{e\\in E(T)}\\phi_e\\bigl(|S\\cap X(e)|\\bigr).\n$$\nLet $\\mathcal M_\\phi$ consist of all subsets $S\\subseteq X$ for which $\\Psi_\\phi(U)\\le\\Psi_\\phi(S)$ for every $U\\subseteq X$ with $|U|=|S|$.\n\nDoes there exist a function $B\\colon\\mathbb N\\to\\mathbb N$ such that, for every such choice and every field $F$ with $|F|\\ge B(|X|)$, one square matrix $A$ over $F$, with rows indexed in order by $[|X|]$ and columns labelled by $X$, satisfies\n$$\n\\det A_{[|S|],\\,S}\\ne 0\\quad\\Longleftrightarrow\\quad S\\in\\mathcal M_\\phi\n\\qquad\\text{for every }S\\subseteq X?\n$$\nSuch a matrix represents $\\mathcal M_\\phi$ as a Gaussian elimination greedoid over $F$.",
+          "title": "A uniform field-size bound for concave phylogenetic maximizers",
+          "value": "The bound depends only on the number of selected leaves and applies in every characteristic. One representing matrix must encode the maximizing sets of all cardinalities at once."
+        },
+        "zh": {
+          "statement": "设 $T$ 为有限有根树，根为 $r$，边集为 $E(T)$，$X$ 为其叶集的任意子集。对 $e\\in E(T)$，令 $X(e)$ 为 $X$ 中从根 $r$ 出发的路径经过 $e$ 的叶所组成的集合。给定全序阿贝尔群 $\\Gamma$，并对每条边 $e$ 取一个离散凹函数 $\\phi_e\\colon\\{0,\\ldots,|X(e)|\\}\\to\\Gamma$。对 $S\\subseteq X$，定义\n$$\n\\Psi_\\phi(S)=\\sum_{e\\in E(T)}\\phi_e\\bigl(|S\\cap X(e)|\\bigr).\n$$\n令 $\\mathcal M_\\phi$ 为所有满足如下条件的 $S\\subseteq X$ 所组成的集合：对每个与 $S$ 等基数的 $U\\subseteq X$，都有 $\\Psi_\\phi(U)\\le\\Psi_\\phi(S)$。\n\n是否存在函数 $B\\colon\\mathbb N\\to\\mathbb N$，使得对上述每种选择以及每个满足 $|F|\\ge B(|X|)$ 的域 $F$，都存在同一个 $F$ 上的方阵 $A$，其行按 $[|X|]$ 排序，列由 $X$ 标号，并满足\n$$\n\\det A_{[|S|],\\,S}\\ne 0\\quad\\Longleftrightarrow\\quad S\\in\\mathcal M_\\phi\n\\qquad\\text{对每个 } S\\subseteq X\\text{ 均成立}?\n$$\n这样的矩阵把 $\\mathcal M_\\phi$ 表示为域 $F$ 上的高斯消元贪婪拟阵。",
+          "title": "凹系统发育函数最大化集的统一域大小界",
+          "value": "界只依赖于选定叶的数目，并适用于任意特征。同一个表示矩阵必须同时刻画所有基数层的最大化集合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Darij Grinberg",
+          "Benjamin Liber"
+        ],
+        "locator": "ArXiv version one, page thirty-two, Section Six, Question Six dot Two. The setup and displayed equations One through Four are on pages three and four.",
+        "path": "README.md",
+        "prior_credit": "Grinberg and Liber posed the question and proved the rational case with nonnegative prefix minors. Grinberg had proved a field-size bound in the ultrametric perimeter setting. The fixed TrureTuring representation theorem supplies a uniform bound for the general concave case.",
+        "revision": "9a10599a5dadb46842fe22657516c94acb674c72",
+        "sha256": "93285521d9a6ca8aa3ff4733ff877b63a88233cd4a401033e6725d088bcf1cd3"
+      },
+      "state": "preparing",
+      "target_digest": "3f50616af476cdf3f9177eb3c42550591698bed908a533daf64b0b8e1bccc317"
+    }
+  }
 }

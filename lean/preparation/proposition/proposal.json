@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T$ be a finite rooted tree with root $r$ and edge set $E(T)$, and let $X$ be any subset of its leaves. For $e\\in E(T)$, let $X(e)$ be the set of leaves in $X$ whose path from $r$ traverses $e$.",
+      "id": "rooted-tree-and-chosen-leaves",
+      "lean_fragment": "inductive PhylogeneticFieldTree (Γ : Type u) where\n  | leaf (selected : Bool)\n  | node (d : ℕ) (child : Fin d → PhylogeneticFieldTree Γ) (edgeScore : Fin d → ℕ → Γ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The order on $\\Gamma$ is invariant under translation.",
+      "id": "ordered-value-group",
+      "lean_fragment": "    ∀ (Γ : Type u) [AddCommGroup Γ] [LinearOrder Γ] [IsOrderedAddMonoid Γ]\n      (F : Type v) [Field F] (t : PhylogeneticFieldTree Γ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Discrete concavity means\n$$\n\\phi_e(j-1)-\\phi_e(j)\\le\\phi_e(j)-\\phi_e(j+1)\n\\qquad\\text{for }1\\le j<|X(e)|.\n$$",
+      "id": "finite-domain-discrete-concavity",
+      "lean_fragment": "  concave := ∀ i, (child i).concave ∧\n    Monotone (fun j : Fin (child i).size => edgeScore i j.val - edgeScore i (j.val + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $S\\subseteq X$, define\n$$\n\\Psi_\\phi(S)=\\sum_{e\\in E(T)}\\phi_e\\bigl(|S\\cap X(e)|\\bigr).\n$$",
+      "id": "phylogenetic-score",
+      "lean_fragment": "  size := ∑ i, (child i).size\n  score := fun s => ∑ i,\n    let localSet := (Finset.univ : Finset (Fin (child i).size)).filter\n      (fun j => finSigmaFinEquiv ⟨i, j⟩ ∈ s)\n    (child i).score localSet + edgeScore i localSet.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal M_\\phi$ consist of all subsets $S\\subseteq X$ for which $\\Psi_\\phi(U)\\le\\Psi_\\phi(S)$ for every $U\\subseteq X$ with $|U|=|S|$.",
+      "id": "maximizers-by-cardinality",
+      "lean_fragment": "∀ a : Finset (Fin model.size), a.card = s.card → model.score a ≤ model.score s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A strictly increasing transformation of $\\Psi_\\phi$ that depends only on the subset cardinality preserves $\\mathcal M_\\phi$.",
+      "id": "cardinality-dependent-transforms",
+      "lean_fragment": "∀ a : Finset (Fin model.size), a.card = s.card → model.score a ≤ model.score s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a function $B\\colon\\mathbb N\\to\\mathbb N$ such that, for every such choice and every field $F$ with $|F|\\ge B(|X|)$, one square matrix $A$ over $F$, with rows indexed in order by $[|X|]$ and columns labelled by $X$, satisfies",
+      "id": "uniform-field-size-bound",
+      "lean_fragment": "  ∃ bound : ℕ → ℕ,\n    ∀ (Γ : Type u) [AddCommGroup Γ] [LinearOrder Γ] [IsOrderedAddMonoid Γ]\n      (F : Type v) [Field F] (t : PhylogeneticFieldTree Γ),\n      let model := t.data\n      model.concave → (bound model.size : ℕ∞) ≤ ENat.card F → model.HasRepresentation F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a function $B\\colon\\mathbb N\\to\\mathbb N$ such that, for every such choice and every field $F$ with $|F|\\ge B(|X|)$, one square matrix $A$ over $F$, with rows indexed in order by $[|X|]$ and columns labelled by $X$, satisfies\n$$\n\\det A_{[|S|],\\,S}\\ne 0\\quad\\Longleftrightarrow\\quad S\\in\\mathcal M_\\phi\n\\qquad\\text{for every }S\\subseteq X?\n$$",
+      "id": "one-square-matrix-and-prefix-minors",
+      "lean_fragment": "def PhylogeneticFieldData.HasRepresentation {Γ : Type u} [LE Γ]\n    (model : PhylogeneticFieldData Γ) (F : Type v) [Field F] : Prop :=\n  ∃ A : Matrix (Fin model.size) (Fin model.size) F,\n    ∀ s : Finset (Fin model.size),\n      let hsize : s.card ≤ model.size := by simpa using s.card_le_univ\n      (A.submatrix (Fin.castLE hsize) (fun j => (s.orderIsoOfFin rfl j).val)).det ≠ 0 ↔\n        ∀ a : Finset (Fin model.size), a.card = s.card → model.score a ≤ model.score s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9a10599a5dadb46842fe22657516c94acb674c72",
+  "reading": {
+    "en": {
+      "contribution": "The question asks for a field-size threshold valid in every characteristic. For each eligible field and tree, one square matrix must recover all maximizers through the nonzero determinants formed from its first rows and the chosen columns.",
+      "credit": "Darij Grinberg and Benjamin Liber posed the question and proved rational representability with nonnegative prefix minors. Grinberg earlier proved a bound for the ultrametric perimeter case. The fixed TrureTuring theorem gives a sufficient threshold of two raised to the number of chosen leaves.",
+      "motivation": "Grinberg and Liber obtained a rational matrix representing the diversity maximizers of a rooted tree. They asked for a field-size guarantee that can be expressed in terms of the number of chosen leaves.",
+      "statement": "Let $T$ be a finite rooted tree with root $r$ and edge set $E(T)$, and let $X$ be any subset of its leaves. For $e\\in E(T)$, let $X(e)$ be the set of leaves in $X$ whose path from $r$ traverses $e$. Take a totally ordered abelian group $\\Gamma$ and, for each edge $e$, a discretely concave function $\\phi_e\\colon\\{0,\\ldots,|X(e)|\\}\\to\\Gamma$. For $S\\subseteq X$, define\n$$\n\\Psi_\\phi(S)=\\sum_{e\\in E(T)}\\phi_e\\bigl(|S\\cap X(e)|\\bigr).\n$$\nLet $\\mathcal M_\\phi$ consist of all subsets $S\\subseteq X$ for which $\\Psi_\\phi(U)\\le\\Psi_\\phi(S)$ for every $U\\subseteq X$ with $|U|=|S|$.\n\nDoes there exist a function $B\\colon\\mathbb N\\to\\mathbb N$ such that, for every such choice and every field $F$ with $|F|\\ge B(|X|)$, one square matrix $A$ over $F$, with rows indexed in order by $[|X|]$ and columns labelled by $X$, satisfies\n$$\n\\det A_{[|S|],\\,S}\\ne 0\\quad\\Longleftrightarrow\\quad S\\in\\mathcal M_\\phi\n\\qquad\\text{for every }S\\subseteq X?\n$$\nSuch a matrix represents $\\mathcal M_\\phi$ as a Gaussian elimination greedoid over $F$.",
+      "title": "A uniform field-size bound for concave phylogenetic maximizers"
+    },
+    "zh": {
+      "contribution": "题目寻求适用于任意特征的统一域大小下界。对每棵树和每个达到下界的域，要求同一个方阵通过初始行与所选列构成的非零子式，同时识别各基数层的所有最大化集合。",
+      "credit": "Darij Grinberg 和 Benjamin Liber 提出原问题，并证明有理数域上具有非负前缀子式的表示。Grinberg 先前给出了超度量周长情形的域大小界。固定的 TrureTuring 定理给出一般情形的充分界，即以选定叶数为指数的二的幂。",
+      "motivation": "格林贝格和利贝尔证明，有根树的多样性最大化叶集可由有理矩阵表示。他们进一步询问，能否给出一个仅依赖于选定叶数的域大小界，保证同样的表示也适用于其他域。",
+      "statement": "设 $T$ 为有限有根树，根为 $r$，边集为 $E(T)$，$X$ 为其叶集的任意子集。对 $e\\in E(T)$，令 $X(e)$ 为 $X$ 中从根 $r$ 出发的路径经过 $e$ 的叶所组成的集合。给定全序阿贝尔群 $\\Gamma$，并对每条边 $e$ 取一个离散凹函数 $\\phi_e\\colon\\{0,\\ldots,|X(e)|\\}\\to\\Gamma$。对 $S\\subseteq X$，定义\n$$\n\\Psi_\\phi(S)=\\sum_{e\\in E(T)}\\phi_e\\bigl(|S\\cap X(e)|\\bigr).\n$$\n令 $\\mathcal M_\\phi$ 为所有满足如下条件的 $S\\subseteq X$ 所组成的集合：对每个与 $S$ 等基数的 $U\\subseteq X$，都有 $\\Psi_\\phi(U)\\le\\Psi_\\phi(S)$。\n\n是否存在函数 $B\\colon\\mathbb N\\to\\mathbb N$，使得对上述每种选择以及每个满足 $|F|\\ge B(|X|)$ 的域 $F$，都存在同一个 $F$ 上的方阵 $A$，其行按 $[|X|]$ 排序，列由 $X$ 标号，并满足\n$$\n\\det A_{[|S|],\\,S}\\ne 0\\quad\\Longleftrightarrow\\quad S\\in\\mathcal M_\\phi\n\\qquad\\text{对每个 } S\\subseteq X\\text{ 均成立}?\n$$\n这样的矩阵把 $\\mathcal M_\\phi$ 表示为域 $F$ 上的高斯消元贪婪拟阵。",
+      "title": "凹系统发育函数最大化集的统一域大小界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-072635-80DB-PhylogeneticGreedoidFieldSizeBound",
+  "review_scope": {
+    "boundary_cases": "Zero or one descendant gives no adjacent inequalities. The empty and whole subsets maximize in their respective layers. The empty determinant equals one.",
+    "correspondence": {
+      "conclusion": "One square matrix over each eligible field has a nonzero prefix minor precisely at every subset that maximizes within its own cardinality.",
+      "correspondence": "Finite child indices encode the tree, Booleans select leaves, finite monotonicity records concavity, and the child blocks preserve each edge count in the sum.",
+      "definitions": "Child edges carry finite-domain count scores, and their sum is the phylogenetic score. A prefix minor uses the first rows and the columns indexed by a subset.",
+      "hypotheses": "The tree is finite and rooted, the chosen ground set is a subset of its leaves, the value group is totally ordered and abelian, the edge scores are discretely concave, and the field meets the threshold.",
+      "reviewer": "site-review-GO7tmU2yYToiymY_CfA1UAR6RyxiUaqL2Nv1G58jqI0",
+      "scope": "The field-size branch suffices to answer the disjunctive question. The proposed threshold equal to the selected leaf count and the neighboring linkage question have separate proof obligations.",
+      "source_statement": "The field-size branch of Question Six dot Two on page thirty-two of the first arXiv version uses the objects and conventions defined on pages three and four."
+    },
+    "dependencies": "Section One and Question Six dot Two determine the target. The rational theorem and ultrametric special case are background. The fixed TrureTuring result supplies the witness for the Lean target.",
+    "domains": "The statement covers arbitrary totally ordered abelian groups, finite rooted trees, possibly empty chosen leaf sets, and finite or infinite fields of any characteristic.",
+    "nonvacuity": "Every cardinality up to the selected leaf count occurs, constant edge scores meet concavity, and infinite fields satisfy every finite threshold.",
+    "preparer": "site-publication-9a10599a5dadb46842fe22657516c94acb674c72",
+    "reviewer": "site-review-GO7tmU2yYToiymY_CfA1UAR6RyxiUaqL2Nv1G58jqI0",
+    "source_sha256": "93285521d9a6ca8aa3ff4733ff877b63a88233cd4a401033e6725d088bcf1cd3",
+    "target_digest": "3f50616af476cdf3f9177eb3c42550591698bed908a533daf64b0b8e1bccc317"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Darij Grinberg",
+      "Benjamin Liber"
+    ],
+    "locator": "ArXiv version one, page thirty-two, Section Six, Question Six dot Two. The setup and displayed equations One through Four are on pages three and four.",
+    "path": "README.md",
+    "prior_credit": "Grinberg and Liber posed the question and proved the rational case with nonnegative prefix minors. Grinberg had proved a field-size bound in the ultrametric perimeter setting. The fixed TrureTuring representation theorem supplies a uniform bound for the general concave case.",
+    "revision": "9a10599a5dadb46842fe22657516c94acb674c72",
+    "sha256": "93285521d9a6ca8aa3ff4733ff877b63a88233cd4a401033e6725d088bcf1cd3"
+  },
+  "source_digest": "93285521d9a6ca8aa3ff4733ff877b63a88233cd4a401033e6725d088bcf1cd3",
+  "sources": {
+    "README.md": {
+      "sha256": "93285521d9a6ca8aa3ff4733ff877b63a88233cd4a401033e6725d088bcf1cd3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nuniverse u v\n\n/-- Leaf markers specify the chosen ground set. Internal vertices have ordered\nchildren, and the edge to each child carries a score as a function of the count. -/\ninductive PhylogeneticFieldTree (Γ : Type u) where\n  | leaf (selected : Bool)\n  | node (d : ℕ) (child : Fin d → PhylogeneticFieldTree Γ) (edgeScore : Fin d → ℕ → Γ)\n\nstructure PhylogeneticFieldData (Γ : Type u) where\n  size : ℕ\n  score : Finset (Fin size) → Γ\n  concave : Prop\n\n/-- Combine the child leaf blocks in depth-first order. Only counts in the\noriginal finite domain of each edge score enter this construction. -/\nnoncomputable def PhylogeneticFieldData.graft {Γ : Type u} {d : ℕ}\n    [AddCommGroup Γ] [LinearOrder Γ] (child : Fin d → PhylogeneticFieldData Γ)\n    (edgeScore : Fin d → ℕ → Γ) : PhylogeneticFieldData Γ where\n  size := ∑ i, (child i).size\n  score := fun s => ∑ i,\n    let localSet := (Finset.univ : Finset (Fin (child i).size)).filter\n      (fun j => finSigmaFinEquiv ⟨i, j⟩ ∈ s)\n    (child i).score localSet + edgeScore i localSet.card\n  concave := ∀ i, (child i).concave ∧\n    Monotone (fun j : Fin (child i).size => edgeScore i j.val - edgeScore i (j.val + 1))\n\nnoncomputable def PhylogeneticFieldTree.data {Γ : Type u} [AddCommGroup Γ]\n    [LinearOrder Γ] : PhylogeneticFieldTree Γ → PhylogeneticFieldData Γ\n  | .leaf selected => ⟨if selected then 1 else 0, fun _ => 0, True⟩\n  | .node _ child edgeScore => PhylogeneticFieldData.graft (fun i => data (child i)) edgeScore\n\ndef PhylogeneticFieldData.HasRepresentation {Γ : Type u} [LE Γ]\n    (model : PhylogeneticFieldData Γ) (F : Type v) [Field F] : Prop :=\n  ∃ A : Matrix (Fin model.size) (Fin model.size) F,\n    ∀ s : Finset (Fin model.size),\n      let hsize : s.card ≤ model.size := by simpa using s.card_le_univ\n      (A.submatrix (Fin.castLE hsize) (fun j => (s.orderIsoOfFin rfl j).val)).det ≠ 0 ↔\n        ∀ a : Finset (Fin model.size), a.card = s.card → model.score a ≤ model.score s\n\n/-- A uniform field-size bound in the sense of Grinberg and Liber's Question 6.2. -/\ndef wishpool_target_prop : Prop :=\n  ∃ bound : ℕ → ℕ,\n    ∀ (Γ : Type u) [AddCommGroup Γ] [LinearOrder Γ] [IsOrderedAddMonoid Γ]\n      (F : Type v) [Field F] (t : PhylogeneticFieldTree Γ),\n      let model := t.data\n      model.concave → (bound model.size : ℕ∞) ≤ ENat.card F → model.HasRepresentation F\n",
+    "state": "preparing",
+    "target_digest": "3f50616af476cdf3f9177eb3c42550591698bed908a533daf64b0b8e1bccc317"
+  },
+  "target_id": "proposition"
+}

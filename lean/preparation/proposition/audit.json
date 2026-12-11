@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A leaf at the root can be selected or unselected. A node with zero children denotes an unselected terminal and creates no additional edges.",
+      "clause": "rooted-tree-and-chosen-leaves",
+      "conclusion": "The selected descendants traversing a child edge form the corresponding depth-first block of selected leaves.",
+      "definitions": "Each node has finitely many ordered children. A child indexes the corresponding edge, and a leaf Boolean selects ground-set membership.",
+      "dependencies": "The tree constructors and finite block enumeration fix the ground set before a field representation is sought.",
+      "hypotheses": "Every ordinary tree is encoded by choosing child orders and marking the selected leaves. These orders only label the columns.",
+      "nonvacuity": "The construction admits both chains and branching trees, and the leaf markers allow proper selections and the entire leaf set.",
+      "quantifiers": "The question ranges over each finite rooted tree and every subset of its leaves.",
+      "scope_and_credit": "The rooted tree and selected descendant definition come from page three of Grinberg and Liber.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial ordered group is allowed. In that case every subset ties within its cardinality layer.",
+      "clause": "ordered-value-group",
+      "conclusion": "The same value group supplies all edge scores, their differences, and comparison of total scores.",
+      "definitions": "Additive commutativity and inverses, a linear order, and compatibility with addition encode a totally ordered abelian group.",
+      "dependencies": "The ordered group structures govern sums and inequalities, independently of the representation field.",
+      "hypotheses": "Translation preserves the order, and translation by the opposite element gives the reverse implication.",
+      "nonvacuity": "The integers with their usual order supply nontrivial instances of the quantified group.",
+      "quantifiers": "The target quantifies over the value group for every instance under the same field-size function.",
+      "scope_and_credit": "The group conditions follow the setup on page three, which allows general ordered groups as well as real scores.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A descendant count of zero gives no differences. A count of one gives a singleton index with no adjacent inequality.",
+      "clause": "finite-domain-discrete-concavity",
+      "conclusion": "Successive differences are nondecreasing. The accessed edge values lie between zero and the selected descendant count, inclusive.",
+      "definitions": "The zero-based edge value minus its successor gives the paper difference at the corresponding one-based index.",
+      "dependencies": "An extension to natural counts, such as a constant continuation past the upper endpoint, preserves every indexed score call and difference.",
+      "hypotheses": "The adjacent inequalities in the paper imply monotonicity on the finite index order by transitivity, and monotonicity implies each adjacent inequality.",
+      "nonvacuity": "Constant edge functions satisfy the condition even when the chosen ground set is nonempty.",
+      "quantifiers": "The condition applies at every child edge. Its recursive conjunct checks each child subtree.",
+      "scope_and_credit": "The domain and the sign of the ordering come from page three and Equation One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single-vertex tree has empty edge sum. A branch with no selected leaves can still contribute zero-count edge values.",
+      "clause": "phylogenetic-score",
+      "conclusion": "The recursive sum adds the score in the child subtree and the term for the edge to that child, giving the original unnormalized edge sum.",
+      "definitions": "The local filter picks the selected columns in a child block. Its cardinality gives the count on the corresponding edge.",
+      "dependencies": "The finite block equivalence numbers the selected leaf positions and the group addition combines the contributions.",
+      "hypotheses": "Child subtrees partition the selected leaves and the restriction to each child lies within the domain of its edge function.",
+      "nonvacuity": "Nonconstant edge scores can distinguish candidate subsets, and zero-count terms also enter the score of the empty set.",
+      "quantifiers": "The score is defined on every subset of the chosen ground set and sums one contribution from every edge.",
+      "scope_and_credit": "The formula is the concave phylogenetic function in Equation Two on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset and the whole ground set are each the only member of their own layer and hence maximize.",
+      "clause": "maximizers-by-cardinality",
+      "conclusion": "The competitor score is bounded above by the candidate score, giving the required maximization direction.",
+      "definitions": "The universal weak inequality defines membership in the family of maximizers and retains every tie.",
+      "dependencies": "The comparison uses the original edge score and the linear order on the value group.",
+      "hypotheses": "Equality of finite subset cardinalities is the exact condition for comparing the two scores.",
+      "nonvacuity": "Every possible cardinality has a nonempty finite family of subsets and therefore has at least one maximizer.",
+      "quantifiers": "For each subset the comparison ranges over all competing subsets of the same cardinality.",
+      "scope_and_credit": "The family of maximizers is defined on page four before Theorem One dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence also preserves the forced maximizers in the empty and whole-set layers.",
+      "clause": "cardinality-dependent-transforms",
+      "conclusion": "The transformed score has exactly the same maximizers at each size, so direct score comparison captures the transformed case.",
+      "definitions": "The paper allows a strictly increasing self-map of the value group for each subset size.",
+      "dependencies": "Equations Three and Four yield the reduction to the original comparisons used by the Lean target.",
+      "hypotheses": "Strict increase in a linear order preserves and reflects the weak ordering of scores.",
+      "nonvacuity": "Identity maps recover the original function, and any permitted map preserves all ties.",
+      "quantifiers": "For each common cardinality, the candidate and all its competitors use the same strictly increasing map.",
+      "scope_and_credit": "The authors establish this equivalence in their fifth footnote as part of the setup for the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Infinite fields satisfy every finite threshold, and the bound is also defined at the empty leaf count.",
+      "clause": "uniform-field-size-bound",
+      "conclusion": "For each qualified instance and field, the conclusion requires a common matrix with the corresponding support.",
+      "definitions": "The natural-valued bound is compared with the extended natural cardinality of the field.",
+      "dependencies": "The target uses recursive concavity and extended natural field cardinality. No field characteristic condition is needed.",
+      "hypotheses": "The representation implication assumes concavity and a field size at least the threshold at the selected leaf count.",
+      "nonvacuity": "For each leaf count an infinite field qualifies regardless of the threshold, so the implication has eligible instances.",
+      "quantifiers": "One function of the selected leaf count is chosen before all ordered groups, fields, and rooted tree instances.",
+      "scope_and_credit": "The field-size option of Question Six dot Two captures the general existence query. The preceding paragraph proposes a more specific candidate bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty determinant equals one. The full set also maximizes and therefore the full determinant must be nonzero.",
+      "clause": "one-square-matrix-and-prefix-minors",
+      "conclusion": "The minor is nonzero if and only if its column subset maximizes for that cardinality, so both directions hold in all layers.",
+      "definitions": "Both dimensions equal the selected leaf count. The rows comprise an initial segment and the columns follow the chosen subset order.",
+      "dependencies": "The determinant takes values in the given field. The score comparison is in the ordered abelian group.",
+      "hypotheses": "The equal prefix and column lengths make the minor square. Reindexing columns changes only labels and possibly determinant signs.",
+      "nonvacuity": "One matrix must support multiple prefix lengths whenever the selected leaf set has multiple elements.",
+      "quantifiers": "A single matrix is chosen before quantifying over every subset of the selected ground set.",
+      "scope_and_credit": "Question Six dot Two asks for Gaussian elimination representability. Theorem One dot One proves the rational positive case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "80ffa808a37b65040de94d4cd8205aeb4b54591ebc27e6cecffb9b4b54c07278",
+  "repository": "lean4human/L4H-20261211-072635-80DB-PhylogeneticGreedoidFieldSizeBound",
+  "reviewer_operation": "site-review-GO7tmU2yYToiymY_CfA1UAR6RyxiUaqL2Nv1G58jqI0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question and its surrounding paragraph fix the uniform field-size scope. Section One supplies the rooted tree, selected descendants, ordered group, concavity, original score, strictly increasing transforms, equal-cardinality comparisons, and prefix minor definition. The Lean target requires both directions for a single square matrix over every field that meets the bound. These clauses cover the field-size branch of Question Six dot Two.",
+  "source_digest": "93285521d9a6ca8aa3ff4733ff877b63a88233cd4a401033e6725d088bcf1cd3",
+  "target_id": "proposition"
+}

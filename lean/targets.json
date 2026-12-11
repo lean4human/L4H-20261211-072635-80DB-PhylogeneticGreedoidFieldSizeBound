@@ -24,6 +24,30 @@
           "value": "界只依赖于选定叶的数目，并适用于任意特征。同一个表示矩阵必须同时刻画所有基数层的最大化集合。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero or one descendant gives no adjacent inequalities. The empty and whole subsets maximize in their respective layers. The empty determinant equals one.",
+        "correspondence": {
+          "conclusion": "One square matrix over each eligible field has a nonzero prefix minor precisely at every subset that maximizes within its own cardinality.",
+          "correspondence": "Finite child indices encode the tree, Booleans select leaves, finite monotonicity records concavity, and the child blocks preserve each edge count in the sum.",
+          "definitions": "Child edges carry finite-domain count scores, and their sum is the phylogenetic score. A prefix minor uses the first rows and the columns indexed by a subset.",
+          "hypotheses": "The tree is finite and rooted, the chosen ground set is a subset of its leaves, the value group is totally ordered and abelian, the edge scores are discretely concave, and the field meets the threshold.",
+          "reviewer": "site-review-GO7tmU2yYToiymY_CfA1UAR6RyxiUaqL2Nv1G58jqI0",
+          "scope": "The field-size branch suffices to answer the disjunctive question. The proposed threshold equal to the selected leaf count and the neighboring linkage question have separate proof obligations.",
+          "source_statement": "The field-size branch of Question Six dot Two on page thirty-two of the first arXiv version uses the objects and conventions defined on pages three and four."
+        },
+        "dependencies": "Section One and Question Six dot Two determine the target. The rational theorem and ultrametric special case are background. The fixed TrureTuring result supplies the witness for the Lean target.",
+        "domains": "The statement covers arbitrary totally ordered abelian groups, finite rooted trees, possibly empty chosen leaf sets, and finite or infinite fields of any characteristic.",
+        "evidence": {
+          "audit_sha256": "881aec9e1e702ef18ef4c32a4a0fc59e144bd408a542710b16cfcb67988fcf8c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "80ffa808a37b65040de94d4cd8205aeb4b54591ebc27e6cecffb9b4b54c07278"
+        },
+        "nonvacuity": "Every cardinality up to the selected leaf count occurs, constant edge scores meet concavity, and infinite fields satisfy every finite threshold.",
+        "preparer": "site-publication-9a10599a5dadb46842fe22657516c94acb674c72",
+        "reviewer": "site-review-GO7tmU2yYToiymY_CfA1UAR6RyxiUaqL2Nv1G58jqI0",
+        "source_sha256": "93285521d9a6ca8aa3ff4733ff877b63a88233cd4a401033e6725d088bcf1cd3",
+        "target_digest": "3f50616af476cdf3f9177eb3c42550591698bed908a533daf64b0b8e1bccc317"
+      },
       "source": {
         "authors": [
           "Darij Grinberg",
@@ -35,7 +59,7 @@
         "revision": "9a10599a5dadb46842fe22657516c94acb674c72",
         "sha256": "93285521d9a6ca8aa3ff4733ff877b63a88233cd4a401033e6725d088bcf1cd3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3f50616af476cdf3f9177eb3c42550591698bed908a533daf64b0b8e1bccc317"
     }
   }

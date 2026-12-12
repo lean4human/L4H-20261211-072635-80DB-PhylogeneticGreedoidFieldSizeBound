@@ -7,14 +7,13 @@ import D5.S3.Combinatorics.Matroids.PhylogeneticGreedoid.Representation
 
 universe u v
 
-open D5.S3.Combinatorics.Matroids.PhylogeneticGreedoid
-
-private def toUpstream {Γ : Type u} : PhylogeneticFieldTree Γ → Tree Γ
+private def toUpstream {Γ : Type u} :
+    PhylogeneticFieldTree Γ → D5.S3.Combinatorics.Matroids.PhylogeneticGreedoid.Tree Γ
   | .leaf selected => .leaf selected
   | .node d child edgeScore => .node d (fun i => toUpstream (child i)) edgeScore
 
 private noncomputable def upstreamData {Γ : Type u} [AddCommGroup Γ] [LinearOrder Γ]
-    (t : Tree Γ) : PhylogeneticFieldData Γ :=
+    (t : D5.S3.Combinatorics.Matroids.PhylogeneticGreedoid.Tree Γ) : PhylogeneticFieldData Γ :=
   ⟨t.size, t.score, t.Concave⟩
 
 private theorem toUpstream_data {Γ : Type u} [AddCommGroup Γ] [LinearOrder Γ]
@@ -30,7 +29,8 @@ private theorem toUpstream_data {Γ : Type u} [AddCommGroup Γ] [LinearOrder Γ]
         _ = _ := congrArg (fun models => PhylogeneticFieldData.graft models edgeScore) (funext ih)
 
 private theorem upstreamRepresentable {Γ : Type u} [AddCommGroup Γ] [LinearOrder Γ]
-    [IsOrderedAddMonoid Γ] {F : Type v} [Field F] (t : Tree Γ)
+    [IsOrderedAddMonoid Γ] {F : Type v} [Field F]
+    (t : D5.S3.Combinatorics.Matroids.PhylogeneticGreedoid.Tree Γ)
     (hc : (upstreamData t).concave)
     (hF : ((2 ^ (upstreamData t).size : ℕ) : ℕ∞) ≤ ENat.card F) :
     (upstreamData t).HasRepresentation F := by
@@ -38,7 +38,7 @@ private theorem upstreamRepresentable {Γ : Type u} [AddCommGroup Γ] [LinearOrd
     D5.S3.Combinatorics.Matroids.PhylogeneticGreedoid.result (F := F) t hc hF
   refine ⟨A, ?_⟩
   intro s
-  change rootMinor A s ≠ 0 ↔
+  change D5.S3.Combinatorics.Matroids.PhylogeneticGreedoid.rootMinor A s ≠ 0 ↔
     ∀ a : Finset (Fin t.size), a.card = s.card → t.score a ≤ t.score s
   exact hA s
 
